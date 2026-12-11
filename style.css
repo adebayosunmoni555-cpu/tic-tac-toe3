@@ -1,0 +1,213 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.game {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.mode-toggle {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  background: #1e293b;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  gap: 4px;
+}
+
+.mode-btn {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mode-btn.active {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.difficulty-panel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #1e293b;
+  padding: 5px 8px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+}
+
+.difficulty-panel.hidden {
+  display: none;
+}
+
+.difficulty-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94a3b8;
+  padding-left: 4px;
+}
+
+.diff-btn {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.diff-btn:hover {
+  background: #334155;
+}
+
+.diff-btn.active {
+  background: #fb7185;
+  color: #0f172a;
+}
+
+.diff-btn.active:hover {
+  background: #fda4af;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 320px;
+}
+
+.score-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 0.6rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.score-label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.score-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.x-card .score-value {
+  color: #38bdf8;
+}
+
+.o-card .score-value {
+  color: #fb7185;
+}
+
+.draw-card .score-value {
+  color: #facc15;
+}
+
+#status {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 10px;
+}
+
+.cell {
+  background: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 10px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.cell:hover:not(:disabled) {
+  background: #334155;
+}
+
+.cell:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.cell.x {
+  color: #38bdf8;
+}
+
+.cell.o {
+  color: #fb7185;
+}
+
+.cell.win {
+  background: #14532d;
+  border-color: #4ade80;
+  transform: scale(1.04);
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 0.65rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#reset-btn {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+#reset-btn:hover {
+  background: #7dd3fc;
+}
+
+#reset-scores-btn.secondary {
+  background: #334155;
+  color: #f8fafc;
+}
+
+#reset-scores-btn.secondary:hover {
+  background: #475569;
+}

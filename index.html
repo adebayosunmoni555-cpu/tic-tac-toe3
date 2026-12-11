@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game">
+    <h1>Tic-Tac-Toe</h1>
+
+    <div class="mode-toggle" role="group" aria-label="Game Mode">
+      <button id="mode-2p" type="button" class="mode-btn active" aria-pressed="true">2 Players</button>
+      <button id="mode-ai" type="button" class="mode-btn" aria-pressed="false">vs Computer</button>
+    </div>
+
+    <div id="difficulty-panel" class="difficulty-panel hidden" role="group" aria-label="AI Difficulty">
+      <span class="difficulty-title">Difficulty:</span>
+      <button type="button" class="diff-btn" data-diff="easy" aria-pressed="false">Easy</button>
+      <button type="button" class="diff-btn" data-diff="medium" aria-pressed="false">Medium</button>
+      <button type="button" class="diff-btn active" data-diff="hard" aria-pressed="true">Hard</button>
+    </div>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-card x-card">
+        <span id="label-x" class="score-label">Player X</span>
+        <span id="score-x" class="score-value">0</span>
+      </div>
+      <div class="score-card draw-card">
+        <span class="score-label">Draws</span>
+        <span id="score-draws" class="score-value">0</span>
+      </div>
+      <div class="score-card o-card">
+        <span id="label-o" class="score-label">Player O</span>
+        <span id="score-o" class="score-value">0</span>
+      </div>
+    </section>
+
+    <p id="status" aria-live="polite">Player X's turn</p>
+
+    <div class="board" role="grid" aria-label="Tic-Tac-Toe Board">
+      <button class="cell" data-index="0" aria-label="Row 1, Column 1"></button>
+      <button class="cell" data-index="1" aria-label="Row 1, Column 2"></button>
+      <button class="cell" data-index="2" aria-label="Row 1, Column 3"></button>
+      <button class="cell" data-index="3" aria-label="Row 2, Column 1"></button>
+      <button class="cell" data-index="4" aria-label="Row 2, Column 2"></button>
+      <button class="cell" data-index="5" aria-label="Row 2, Column 3"></button>
+      <button class="cell" data-index="6" aria-label="Row 3, Column 1"></button>
+      <button class="cell" data-index="7" aria-label="Row 3, Column 2"></button>
+      <button class="cell" data-index="8" aria-label="Row 3, Column 3"></button>
+    </div>
+
+    <div class="controls">
+      <button id="reset-btn" type="button">Restart Round</button>
+      <button id="reset-scores-btn" type="button" class="secondary">Reset Scores</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
